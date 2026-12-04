@@ -46,7 +46,7 @@ class AgentBuilder {
         const localeFileName = getLocaleAgentFileName(id, locale);
 
         // 查找正确的 Agent 内容
-        let agent: LobeAgent;
+        let agent: SperaxAgent;
 
         // An agent that has no translation for this locale yet is served with its
         // source text, so every agent stays reachable at every localized URL and

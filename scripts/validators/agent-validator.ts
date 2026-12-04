@@ -14,7 +14,7 @@ import { calculateTokenUsage } from '../utils/token';
  * @param agent Agent 配置对象
  * @returns 修复后的 Agent 配置
  */
-export const validateAndFixExamples = (agent: LobeAgent): LobeAgent => {
+export const validateAndFixExamples = (agent: SperaxAgent): SperaxAgent => {
   if (!agent.examples || !Array.isArray(agent.examples)) {
     return agent;
   }
@@ -125,7 +125,7 @@ export const formatPrompt = async (prompt: string, locale: string) => {
  * @param locale 语言代码
  * @returns 格式化后的 Agent 配置
  */
-export const formatAgentJSON = async (agent: LobeAgent, locale: string = config.entryLocale) => {
+export const formatAgentJSON = async (agent: SperaxAgent, locale: string = config.entryLocale) => {
   // 计算插件数量（基于 config.plugins 的长度）
   agent.pluginCount = agent.config?.plugins?.length || 0;
 

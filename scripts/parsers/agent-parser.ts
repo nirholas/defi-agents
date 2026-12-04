@@ -2,7 +2,7 @@ import { readJSONSync } from 'fs-extra';
 import { resolve } from 'node:path';
 
 import { agentsDir, config } from '../core/constants';
-import { LobeAgent } from '../schema/agentMeta';
+import { SperaxAgent } from '../schema/agentMeta';
 
 /**
  * Agent 文件解析器
@@ -24,7 +24,7 @@ export const AgentParser = {
     const { id, locale = config.entryLocale } = match.groups;
 
     const filePath = resolve(agentsDir, fileName);
-    const agent: LobeAgent = readJSONSync(filePath);
+    const agent: SperaxAgent = readJSONSync(filePath);
 
     return {
       content: agent, // Agent 配置内容

@@ -1,6 +1,6 @@
 import { encode } from 'gpt-tokenizer';
 
-import { LobeAgent } from '../schema/agentMeta';
+import { SperaxAgent } from '../schema/agentMeta';
 
 /**
  * 计算 Agent 的 token 使用量
@@ -8,7 +8,7 @@ import { LobeAgent } from '../schema/agentMeta';
  * @param agent Agent 对象
  * @returns token 使用量
  */
-export function calculateTokenUsage(agent: LobeAgent): number {
+export function calculateTokenUsage(agent: SperaxAgent): number {
   let totalTokens = 0;
 
   // 计算 systemRole 的 tokens
@@ -25,7 +25,7 @@ export function calculateTokenUsage(agent: LobeAgent): number {
  * @param force 是否强制重新计算，默认为 false
  * @returns 更新后的 Agent 对象
  */
-export function updateAgentWithTokenUsage(agent: LobeAgent, force: boolean = false): LobeAgent {
+export function updateAgentWithTokenUsage(agent: SperaxAgent, force: boolean = false): SperaxAgent {
   // 如果已经有 tokenUsage 且不强制重新计算，则跳过
   if (!force && agent.tokenUsage && agent.tokenUsage > 0) {
     return agent;

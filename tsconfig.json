@@ -1,8 +1,9 @@
 {
   "compilerOptions": {
     "module": "ESNext",
-    "target": "es2017",
+    "target": "es2022",
     "noEmit": true,
+    "skipLibCheck": true,
     "moduleResolution": "bundler"
   },
   "include": ["scripts"]

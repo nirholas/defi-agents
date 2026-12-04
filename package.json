@@ -35,6 +35,7 @@
   "devDependencies": {
     "@lobehub/lint": "^2.1.5",
     "@octokit/rest": "^20.1.1",
+    "@types/bun": "1.4.5",
     "@types/fs-extra": "^11.0.4",
     "@types/lodash-es": "^4.17.12",
     "@types/node": "^20.17.16",
@@ -63,4 +64,3 @@
     "registry": "https://registry.npmjs.org"
   }
 }
-

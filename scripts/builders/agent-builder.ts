@@ -36,6 +36,8 @@ class AgentBuilder {
    * @returns Agent 索引数组
    */
   private buildSingleLocaleAgents = async (locale: string) => {
+    const untranslated: string[] = [];
+
     // 并行处理所有 JSON 文件
     const agentIndex = await pMap(
       this.agents.filter((file) => checkJSON(file)),
@@ -46,12 +48,15 @@ class AgentBuilder {
         // 查找正确的 Agent 内容
         let agent: LobeAgent;
 
-        // 如果本地化文件不存在，跳过
+        // An agent that has no translation for this locale yet is served with its
+        // source text, so every agent stays reachable at every localized URL and
+        // appears in every localized index.
         const filePath = resolve(localesDir, localeFileName);
-        if (!existsSync(filePath)) return null;
+        const isTranslated = existsSync(filePath);
+        if (!isTranslated && locale !== config.entryLocale) untranslated.push(id);
 
         // 合并默认 Agent 与本地化数据
-        const data = readJSONSync(filePath);
+        const data = isTranslated ? readJSONSync(filePath) : {};
         agent = merge({}, content, data);
 
         // 计算并添加 token 使用量
@@ -87,8 +92,15 @@ class AgentBuilder {
       { concurrency: config.concurrency }, // 使用配置中的并发数控制
     );
 
-    // 过滤掉跳过的项目并按创建时间倒序排列
-    return agentIndex.filter(Boolean).sort(
+    if (untranslated.length > 0) {
+      Logger.warn(
+        `${untranslated.length} agent(s) have no ${locale} translation, serving the ${config.entryLocale} text`,
+        `${untranslated.sort().join(', ')} (run "bun run format" with OPENAI_API_KEY set to translate)`,
+      );
+    }
+
+    // 按创建时间倒序排列
+    return agentIndex.sort(
       // @ts-ignore
       (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
     );

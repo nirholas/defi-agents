@@ -5,14 +5,13 @@
  */
 import { Octokit } from '@octokit/rest';
 import 'dotenv/config';
-import { kebabCase } from 'lodash-es';
 import { execSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import pMap from 'p-map';
 
 import { agentsDir, config, githubHomepage } from '../core/constants';
-import { checkHeader } from '../utils/common';
+import { checkHeader, toSlug } from '../utils/common';
 import { getBuildLocaleAgentFileName, writeJSON } from '../utils/file';
 import { Logger } from '../utils/logger';
 import { CheckEnglishIdentifier, formatAgentJSON } from '../validators/agent-validator';
@@ -295,7 +294,7 @@ class AutoSubmit {
         },
         createdAt: new Date().toISOString().split('T')[0],
         homepage: data.user.html_url,
-        identifier: kebabCase(json.identifier),
+        identifier: toSlug(json.identifier),
         meta: {
           avatar: json.avatar,
           description: json.description,

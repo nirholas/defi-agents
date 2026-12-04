@@ -38,6 +38,19 @@ export const findDuplicates = (arr: string[]): string[] => {
 };
 
 /**
+ * Turn free text into a URL-safe slug for agent identifiers and tags.
+ * Unlike lodash `kebabCase`, it never splits a word at a digit or a case change,
+ * so `layer2`, `web3` and `veSPA` stay one word (`layer2`, `web3`, `vespa`).
+ * @param value Raw identifier or tag
+ * @returns Lowercase slug with words joined by single hyphens
+ */
+export const toSlug = (value: string): string =>
+  value
+    .toLowerCase()
+    .replaceAll(/[^\p{L}\p{N}]+/gu, '-')
+    .replaceAll(/^-+|-+$/g, '');
+
+/**
  * 更新 README 中的 Awesome 部分
  * @param md 原始 Markdown 内容
  * @param prompts 新的 prompts 内容

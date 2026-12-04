@@ -27,8 +27,9 @@
     "prettier": "prettier -c --write \"**/*.{json,ts,md}\"",
     "release": "semantic-release",
     "submit": "bun scripts/commands/auto-submit.ts",
-    "test": "bun scripts/commands/test.ts",
+    "test": "bun scripts/commands/test.ts && bun run test:unit",
     "test:locale": "bun scripts/commands/test-locale.ts",
+    "test:unit": "bun test scripts",
     "type-check": "tsc --noEmit"
   },
   "devDependencies": {

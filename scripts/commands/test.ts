@@ -9,7 +9,11 @@ import pMap from 'p-map';
 
 import { agents, agentsDir, config, root } from '../core/constants';
 import { Logger } from '../utils/logger';
-import { checkUniqueIdentifier, formatAndCheckSchema } from '../validators/agent-validator';
+import {
+  checkIdentifierMatchesFileName,
+  checkUniqueIdentifier,
+  formatAndCheckSchema,
+} from '../validators/agent-validator';
 
 /**
  * 执行测试流程
@@ -33,6 +37,7 @@ const runTest = async () => {
       try {
         const agent = readJSONSync(filePath);
         formatAndCheckSchema(agent); // 验证 Schema
+        checkIdentifierMatchesFileName(file.name, agent.identifier);
         Logger.success('Schema 验证通过', file.name);
         return agent.identifier;
       } catch (error) {

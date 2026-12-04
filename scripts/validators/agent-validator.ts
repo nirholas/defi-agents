@@ -1,11 +1,11 @@
 import dayjs from 'dayjs';
-import { kebabCase } from 'lodash-es';
 import { format } from 'prettier';
 import { remark } from 'remark';
 import pangu from 'remark-pangu';
 
 import { config, meta } from '../core/constants';
 import { SperaxAgent, speraxAgentSchema } from '../schema/agentMeta';
+import { toSlug } from '../utils/common';
 import { Logger } from '../utils/logger';
 import { calculateTokenUsage } from '../utils/token';
 
@@ -149,9 +149,9 @@ export const formatAgentJSON = async (agent: LobeAgent, locale: string = config.
   agent.config.systemRole = await format(agent.config.systemRole, { parser: 'markdown' });
 
   // 格式化标识符和标签
-  agent.identifier = kebabCase(agent.identifier);
+  agent.identifier = toSlug(agent.identifier);
   if (agent?.meta?.tags?.length > 0) {
-    agent.meta.tags = agent.meta.tags.map((tag) => kebabCase(tag));
+    agent.meta.tags = agent.meta.tags.map((tag) => toSlug(tag));
   }
 
   return agent;
@@ -179,6 +179,23 @@ export const checkUniqueIdentifier = (arr: string[]) => {
     process.exit(1);
   } else {
     Logger.success('标识符唯一性检查通过');
+  }
+};
+
+/**
+ * Check that an agent is served at the URL its identifier promises.
+ * The build names every output file after the source file, while the index
+ * advertises `identifier`, so the two must match or `/{identifier}.json` is a 404.
+ * @param fileName Source file name, for example `whale-watcher.json`
+ * @param identifier The `identifier` field inside that file
+ */
+export const checkIdentifierMatchesFileName = (fileName: string, identifier: string) => {
+  const expected = fileName.replace(/\.json$/, '');
+
+  if (identifier !== expected) {
+    throw new Error(
+      `identifier "${identifier}" does not match its file name ${fileName}: set identifier to "${expected}" or rename the file to ${identifier}.json`,
+    );
   }
 };
 

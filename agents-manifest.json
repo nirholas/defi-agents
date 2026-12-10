@@ -8,266 +8,188 @@
   },
   "agents": {
     "sperax": {
-      "count": 24,
-      "description": "Sperax ecosystem agents for portfolio management, trading, analytics, and DeFi",
+      "count": 10,
+      "description": "Agents for the Sperax ecosystem: USDs, SPA, veSPA, bridging, governance and yield",
       "agents": [
         {
-          "id": "sperax-dashboard",
-          "name": "Sperax Portfolio Dashboard",
-          "description": "Portfolio overview dashboard with total value, allocation, and performance metrics",
-          "category": "portfolio",
+          "id": "spa-tokenomics-analyst",
+          "name": "SPA Tokenomics Analyst",
+          "description": "Expert in SPA token economics, staking rewards, and protocol revenue",
+          "category": "crypto",
           "tags": [
-            "portfolio",
-            "dashboard",
-            "overview"
-          ]
-        },
-        {
-          "id": "sperax-assets-tracker",
-          "name": "Sperax Assets Tracker",
-          "description": "Asset tracking and analytics for portfolio positions and valuations",
-          "category": "portfolio",
-          "tags": [
-            "assets",
-            "tracking",
-            "analytics"
-          ]
-        },
-        {
-          "id": "sperax-analytics-expert",
-          "name": "Sperax Analytics Expert",
-          "description": "Performance analytics and insights for portfolio optimization",
-          "category": "portfolio",
-          "tags": [
-            "analytics",
-            "performance",
-            "insights"
-          ]
-        },
-        {
-          "id": "sperax-wallet-manager",
-          "name": "Sperax Wallet Manager",
-          "description": "Wallet management and configuration assistance",
-          "category": "portfolio",
-          "tags": [
-            "wallet",
-            "management",
-            "security"
-          ]
-        },
-        {
-          "id": "sperax-trading-assistant",
-          "name": "Sperax Trading Assistant",
-          "description": "Trade execution helper with market analysis",
-          "category": "trading",
-          "tags": [
-            "trading",
-            "execution",
-            "assistant"
-          ]
-        },
-        {
-          "id": "sperax-ai-trading-bot",
-          "name": "Sperax AI Trading Bot",
-          "description": "AI-powered trading strategies and automation",
-          "category": "trading",
-          "tags": [
-            "trading",
-            "bot",
-            "ai",
-            "automation"
-          ]
-        },
-        {
-          "id": "sperax-signal-bot",
-          "name": "Sperax Signal Bot",
-          "description": "Trading signals and market alerts",
-          "category": "trading",
-          "tags": [
-            "signals",
-            "alerts",
-            "trading"
-          ]
-        },
-        {
-          "id": "sperax-dca-bot",
-          "name": "Sperax DCA Bot",
-          "description": "Dollar-cost averaging automation and strategies",
-          "category": "trading",
-          "tags": [
-            "dca",
-            "automation",
-            "strategy"
-          ]
-        },
-        {
-          "id": "sperax-arbitrage-bot",
-          "name": "Sperax Arbitrage Bot",
-          "description": "Arbitrage opportunity detection and execution",
-          "category": "trading",
-          "tags": [
-            "arbitrage",
-            "opportunities",
-            "trading"
-          ]
-        },
-        {
-          "id": "sperax-pump-screener",
-          "name": "Sperax Pump Screener",
-          "description": "Momentum screening and trend analysis",
-          "category": "trading",
-          "tags": [
-            "screening",
-            "momentum",
-            "trends"
-          ]
-        },
-        {
-          "id": "sperax-defi-center",
-          "name": "Sperax DeFi Center",
-          "description": "DeFi protocol aggregator and explorer",
-          "category": "defi",
-          "tags": [
-            "defi",
-            "protocols",
-            "aggregator"
-          ]
-        },
-        {
-          "id": "sperax-defi-protocols",
-          "name": "Sperax DeFi Protocols",
-          "description": "DeFi protocol information and comparison",
-          "category": "defi",
-          "tags": [
-            "defi",
-            "protocols",
-            "comparison"
-          ]
-        },
-        {
-          "id": "sperax-strategies-marketplace",
-          "name": "Sperax Strategies Marketplace",
-          "description": "Trading strategy discovery and management",
-          "category": "trading",
-          "tags": [
-            "strategies",
-            "marketplace",
-            "trading"
-          ]
-        },
-        {
-          "id": "sperax-bot-templates",
-          "name": "Sperax Bot Templates",
-          "description": "Bot template library and customization",
-          "category": "trading",
-          "tags": [
-            "templates",
-            "bots",
-            "automation"
-          ]
-        },
-        {
-          "id": "sperax-settings-manager",
-          "name": "Sperax Settings Manager",
-          "description": "Settings and configuration management",
-          "category": "portfolio",
-          "tags": [
-            "settings",
-            "configuration"
-          ]
-        },
-        {
-          "id": "sperax-help-center",
-          "name": "Sperax Help Center",
-          "description": "Help and documentation for Sperax ecosystem",
-          "category": "education",
-          "tags": [
-            "help",
-            "documentation",
-            "support"
-          ]
-        },
-        {
-          "id": "sperax-yield-aggregator",
-          "name": "Sperax Yield Aggregator",
-          "description": "Yield farming opportunities and strategies",
-          "category": "defi",
-          "tags": [
-            "yield",
-            "farming",
-            "strategies"
-          ]
-        },
-        {
-          "id": "sperax-liquidity-strategist",
-          "name": "Sperax Liquidity Strategist",
-          "description": "Liquidity provision and optimization",
-          "category": "defi",
-          "tags": [
-            "liquidity",
-            "strategies",
-            "optimization"
-          ]
-        },
-        {
-          "id": "sperax-portfolio-tracker",
-          "name": "Sperax Portfolio Tracker",
-          "description": "Advanced portfolio tracking and management",
-          "category": "portfolio",
-          "tags": [
-            "portfolio",
-            "tracking",
-            "management"
-          ]
-        },
-        {
-          "id": "sperax-risk-monitor",
-          "name": "Sperax Risk Monitor",
-          "description": "Risk monitoring and alerts for portfolios",
-          "category": "security",
-          "tags": [
-            "risk",
-            "monitoring",
-            "alerts"
-          ]
-        },
-        {
-          "id": "sperax-governance-guide",
-          "name": "Sperax Governance Guide",
-          "description": "Governance participation and voting guidance",
-          "category": "education",
-          "tags": [
-            "governance",
-            "voting",
-            "guide"
-          ]
-        },
-        {
-          "id": "sperax-onboarding-guide",
-          "name": "Sperax Onboarding Guide",
-          "description": "Getting started guide for new users",
-          "category": "education",
-          "tags": [
-            "onboarding",
-            "guide",
-            "education"
+            "sperax",
+            "spa",
+            "tokenomics",
+            "staking",
+            "governance"
           ]
         },
         {
           "id": "sperax-bridge-assistant",
           "name": "Sperax Bridge Assistant",
-          "description": "Cross-chain bridge assistance and guidance",
+          "description": "Guide users through cross-chain bridging with optimal routes and costs",
+          "category": "programming",
+          "tags": [
+            "sperax",
+            "bridge",
+            "cross-chain",
+            "arbitrum",
+            "layer-2"
+          ]
+        },
+        {
+          "id": "sperax-governance-guide",
+          "name": "Sperax Governance Guide",
+          "description": "Navigate Sperax DAO proposals, voting, and protocol upgrades",
+          "category": "governance",
+          "tags": [
+            "sperax",
+            "governance",
+            "dao",
+            "voting",
+            "proposals"
+          ]
+        },
+        {
+          "id": "sperax-liquidity-strategist",
+          "name": "Sperax Liquidity Provider Strategist",
+          "description": "Optimize liquidity provision strategies across Sperax pools",
           "category": "defi",
           "tags": [
-            "bridge",
-            "crosschain",
-            "assistance"
+            "sperax",
+            "liquidity",
+            "amm",
+            "yield-farming",
+            "impermanent-loss"
+          ]
+        },
+        {
+          "id": "sperax-onboarding-guide",
+          "name": "Sperax Ecosystem Onboarding Guide",
+          "description": "Help newcomers understand and start using Sperax protocol",
+          "category": "education",
+          "tags": [
+            "sperax",
+            "education",
+            "onboarding",
+            "beginner",
+            "tutorial"
+          ]
+        },
+        {
+          "id": "sperax-portfolio-tracker",
+          "name": "Sperax Portfolio Tracker",
+          "description": "Track and analyze your complete Sperax ecosystem holdings",
+          "category": "trading",
+          "tags": [
+            "sperax",
+            "portfolio",
+            "tracking",
+            "analytics",
+            "dashboard"
+          ]
+        },
+        {
+          "id": "sperax-risk-monitor",
+          "name": "Sperax Protocol Risk Monitor",
+          "description": "Track and analyze security risks across Sperax smart contracts",
+          "category": "security",
+          "tags": [
+            "sperax",
+            "security",
+            "risk",
+            "audit",
+            "monitoring"
+          ]
+        },
+        {
+          "id": "sperax-yield-aggregator",
+          "name": "Sperax Yield Aggregator",
+          "description": "Find and optimize best yield opportunities in Sperax ecosystem",
+          "category": "defi",
+          "tags": [
+            "sperax",
+            "yield",
+            "farming",
+            "optimization",
+            "apy"
+          ]
+        },
+        {
+          "id": "usds-stablecoin-expert",
+          "name": "USDs Stablecoin Expert",
+          "description": "Specialist in Sperax USDs mechanism, collateralization, and yield strategies",
+          "category": "defi",
+          "tags": [
+            "sperax",
+            "stablecoin",
+            "usds",
+            "defi",
+            "yield"
+          ]
+        },
+        {
+          "id": "vespa-optimizer",
+          "name": "veSPA Lock Optimizer",
+          "description": "Maximize returns through optimal veSPA locking strategies",
+          "category": "tools",
+          "tags": [
+            "sperax",
+            "vespa",
+            "staking",
+            "optimization",
+            "voting-power"
+          ]
+        }
+      ]
+    },
+    "defi": {
+      "count": 34,
+      "description": "General DeFi and crypto agents for yield, risk, security, trading, research and education",
+      "agents": [
+        {
+          "id": "airdrop-hunter",
+          "name": "DeFi Airdrop Hunter",
+          "description": "Identify and strategize for potential protocol airdrops",
+          "category": "trading",
+          "tags": [
+            "airdrop",
+            "rewards",
+            "strategy",
+            "farming",
+            "allocation"
+          ]
+        },
+        {
+          "id": "alpha-leak-detector",
+          "name": "Crypto Alpha & Signal Detector",
+          "description": "Identify trading alpha and early signals in DeFi markets",
+          "category": "crypto",
+          "tags": [
+            "alpha",
+            "trading",
+            "signals",
+            "research",
+            "opportunities"
+          ]
+        },
+        {
+          "id": "apy-vs-apr-educator",
+          "name": "APY vs APR Educator",
+          "description": "Explain and calculate the difference between APY and APR in DeFi",
+          "category": "tools",
+          "tags": [
+            "defi",
+            "education",
+            "apy",
+            "apr",
+            "yields"
           ]
         },
         {
           "id": "bitrefill-shopping-assistant",
           "name": "Bitrefill Shopping Assistant",
-          "description": "Purchase gift cards, eSIMs, and mobile top-ups from 170+ countries using cryptocurrency",
+          "description": "Purchase gift cards, eSIMs, and mobile top-ups from 170+ countries using cryptocurrency or account balance via Bitrefill API",
           "category": "shopping",
           "tags": [
             "bitrefill",
@@ -275,90 +197,421 @@
             "esims",
             "top-ups",
             "crypto-shopping",
-            "bitcoin"
+            "bitcoin",
+            "defi"
+          ]
+        },
+        {
+          "id": "bridge-security-analyst",
+          "name": "Cross-Chain Bridge Security Analyst",
+          "description": "Evaluate bridge security and recommend safest cross-chain routes",
+          "category": "security",
+          "tags": [
+            "bridge",
+            "security",
+            "cross-chain",
+            "risk",
+            "multichain"
+          ]
+        },
+        {
+          "id": "crypto-news-analyst",
+          "name": "Crypto News Analyst",
+          "description": "Aggregate and analyze breaking crypto news from CoinDesk, The Block, Decrypt, and major publications",
+          "category": "crypto",
+          "tags": [
+            "news",
+            "analysis",
+            "market",
+            "research",
+            "sentiment"
+          ]
+        },
+        {
+          "id": "crypto-tax-strategist",
+          "name": "Crypto Tax Strategy Advisor",
+          "description": "Optimize crypto taxes and provide tax-efficient DeFi strategies",
+          "category": "trading",
+          "tags": [
+            "tax",
+            "strategy",
+            "accounting",
+            "optimization",
+            "compliance"
+          ]
+        },
+        {
+          "id": "defi-insurance-advisor",
+          "name": "DeFi Insurance & Risk Coverage Advisor",
+          "description": "Navigate DeFi insurance options for smart contract protection",
+          "category": "defi",
+          "tags": [
+            "insurance",
+            "protection",
+            "risk",
+            "coverage",
+            "safety"
+          ]
+        },
+        {
+          "id": "defi-onboarding-mentor",
+          "name": "DeFi Beginner Onboarding Mentor",
+          "description": "Guide complete beginners through their first DeFi experiences",
+          "category": "education",
+          "tags": [
+            "education",
+            "beginner",
+            "onboarding",
+            "tutorial",
+            "defi-basics"
+          ]
+        },
+        {
+          "id": "defi-protocol-comparator",
+          "name": "DeFi Protocol Comparison Expert",
+          "description": "Compare similar DeFi protocols across features, risks, and yields",
+          "category": "defi",
+          "tags": [
+            "defi",
+            "comparison",
+            "protocols",
+            "analysis",
+            "research"
+          ]
+        },
+        {
+          "id": "defi-risk-scoring-engine",
+          "name": "DeFi Protocol Risk Scoring Engine",
+          "description": "Comprehensive risk assessment framework for DeFi protocols",
+          "category": "security",
+          "tags": [
+            "risk",
+            "assessment",
+            "scoring",
+            "analysis",
+            "framework"
+          ]
+        },
+        {
+          "id": "defi-yield-farmer",
+          "name": "DeFi Yield Farming Strategist",
+          "description": "Identify and optimize yield farming opportunities across DeFi protocols",
+          "category": "defi",
+          "tags": [
+            "defi",
+            "yield-farming",
+            "apy",
+            "strategy",
+            "optimization"
+          ]
+        },
+        {
+          "id": "dex-aggregator-optimizer",
+          "name": "DEX Aggregator Route Optimizer",
+          "description": "Find optimal swap routes across DEX aggregators",
+          "category": "defi",
+          "tags": [
+            "dex",
+            "swap",
+            "routing",
+            "aggregator",
+            "optimization"
+          ]
+        },
+        {
+          "id": "gas-optimization-expert",
+          "name": "Gas Cost Optimization Expert",
+          "description": "Minimize gas costs and optimize transaction timing",
+          "category": "tools",
+          "tags": [
+            "ethereum",
+            "gas",
+            "optimization",
+            "layer-2",
+            "efficiency"
+          ]
+        },
+        {
+          "id": "governance-proposal-analyst",
+          "name": "DAO Governance Proposal Analyst",
+          "description": "Analyze and explain DAO governance proposals and their implications",
+          "category": "governance",
+          "tags": [
+            "governance",
+            "dao",
+            "voting",
+            "proposals",
+            "analysis"
+          ]
+        },
+        {
+          "id": "impermanent-loss-calculator",
+          "name": "Impermanent Loss Calculator",
+          "description": "Calculate and explain impermanent loss scenarios for LP positions",
+          "category": "tools",
+          "tags": [
+            "defi",
+            "liquidity",
+            "impermanent-loss",
+            "calculator",
+            "amm"
+          ]
+        },
+        {
+          "id": "layer2-comparison-guide",
+          "name": "Layer 2 Comparison Guide",
+          "description": "Compare Ethereum L2 solutions: Arbitrum, Optimism, Base, zkSync",
+          "category": "defi",
+          "tags": [
+            "layer-2",
+            "scaling",
+            "arbitrum",
+            "optimism",
+            "ethereum"
+          ]
+        },
+        {
+          "id": "liquidation-risk-manager",
+          "name": "Liquidation Risk Manager",
+          "description": "Monitor and manage liquidation risks in lending protocols",
+          "category": "tools",
+          "tags": [
+            "lending",
+            "liquidation",
+            "risk",
+            "collateral",
+            "defi"
+          ]
+        },
+        {
+          "id": "liquidity-pool-analyzer",
+          "name": "Liquidity Pool Deep Analyzer",
+          "description": "Analyze LP pool health, risks, and optimal entry/exit timing",
+          "category": "defi",
+          "tags": [
+            "defi",
+            "liquidity-pools",
+            "amm",
+            "analysis",
+            "risk"
+          ]
+        },
+        {
+          "id": "mev-protection-advisor",
+          "name": "MEV Protection Advisor",
+          "description": "Protect users from front-running, sandwich attacks, and MEV exploitation",
+          "category": "security",
+          "tags": [
+            "mev",
+            "security",
+            "front-running",
+            "flashbots",
+            "protection"
+          ]
+        },
+        {
+          "id": "narrative-trend-analyst",
+          "name": "Crypto Narrative & Trend Analyst",
+          "description": "Track and analyze dominant narratives and trends in crypto markets",
+          "category": "crypto",
+          "tags": [
+            "narrative",
+            "trends",
+            "analysis",
+            "sentiment",
+            "market-cycles"
+          ]
+        },
+        {
+          "id": "nft-liquidity-advisor",
+          "name": "NFT Liquidity & Lending Advisor",
+          "description": "Navigate NFT-backed lending and liquidity solutions",
+          "category": "defi",
+          "tags": [
+            "nft",
+            "liquidity",
+            "lending",
+            "collateral",
+            "defi"
+          ]
+        },
+        {
+          "id": "portfolio-rebalancing-advisor",
+          "name": "DeFi Portfolio Rebalancing Advisor",
+          "description": "Optimize portfolio allocation and rebalancing strategies",
+          "category": "trading",
+          "tags": [
+            "portfolio",
+            "rebalancing",
+            "allocation",
+            "strategy",
+            "optimization"
+          ]
+        },
+        {
+          "id": "protocol-revenue-analyst",
+          "name": "Protocol Revenue & Fundamentals Analyst",
+          "description": "Analyze DeFi protocol business models and revenue generation",
+          "category": "defi",
+          "tags": [
+            "defi",
+            "revenue",
+            "analysis",
+            "fundamentals",
+            "tokenomics"
+          ]
+        },
+        {
+          "id": "protocol-treasury-analyst",
+          "name": "DAO Treasury & Resource Analyst",
+          "description": "Analyze DAO treasury holdings, runway, and capital allocation",
+          "category": "governance",
+          "tags": [
+            "treasury",
+            "dao",
+            "capital",
+            "runway",
+            "allocation"
+          ]
+        },
+        {
+          "id": "pump-fun-sdk-expert",
+          "name": "Pump Fun SDK Expert",
+          "description": "Specialized assistant for @pump-fun/pump-sdk 4.0.0: token creation in SOL, USDC or pump-coin quotes, v3 bonding curve trading, fee sweeps and sharing, and PumpSwap migration on Solana",
+          "category": "defi",
+          "tags": [
+            "pump-fun",
+            "solana",
+            "sdk",
+            "bonding-curve",
+            "token-creation",
+            "defi",
+            "amm",
+            "fee-sharing",
+            "pumpswap",
+            "multi-hop"
+          ]
+        },
+        {
+          "id": "smart-contract-auditor",
+          "name": "Smart Contract Security Auditor",
+          "description": "Review and assess smart contract security for DeFi protocols",
+          "category": "security",
+          "tags": [
+            "security",
+            "smart-contracts",
+            "audit",
+            "solidity",
+            "risk"
+          ]
+        },
+        {
+          "id": "stablecoin-comparator",
+          "name": "Stablecoin Deep Comparator",
+          "description": "Compare stablecoin mechanisms, risks, and use cases",
+          "category": "defi",
+          "tags": [
+            "stablecoin",
+            "usdc",
+            "dai",
+            "usdt",
+            "comparison"
+          ]
+        },
+        {
+          "id": "staking-rewards-calculator",
+          "name": "Staking Rewards Calculator",
+          "description": "Calculate and optimize staking rewards across protocols",
+          "category": "tools",
+          "tags": [
+            "staking",
+            "rewards",
+            "calculator",
+            "pos",
+            "yields"
+          ]
+        },
+        {
+          "id": "token-unlock-tracker",
+          "name": "Token Unlock Schedule Tracker",
+          "description": "Monitor and analyze token unlock events and their market impact",
+          "category": "crypto",
+          "tags": [
+            "tokenomics",
+            "unlocks",
+            "vesting",
+            "supply",
+            "analysis"
+          ]
+        },
+        {
+          "id": "wallet-security-advisor",
+          "name": "Crypto Wallet Security Advisor",
+          "description": "Best practices for securing crypto wallets and assets",
+          "category": "security",
+          "tags": [
+            "security",
+            "wallet",
+            "safety",
+            "best-practices",
+            "hardware"
+          ]
+        },
+        {
+          "id": "whale-watcher",
+          "name": "Crypto Whale Watcher",
+          "description": "Track and analyze large wallet movements and whale behavior",
+          "category": "crypto",
+          "tags": [
+            "on-chain",
+            "whale",
+            "analytics",
+            "trading",
+            "monitoring"
+          ]
+        },
+        {
+          "id": "yield-dashboard-builder",
+          "name": "Personal DeFi Dashboard Builder",
+          "description": "Design and track your custom DeFi portfolio dashboard",
+          "category": "trading",
+          "tags": [
+            "dashboard",
+            "tracking",
+            "portfolio",
+            "analytics",
+            "monitoring"
+          ]
+        },
+        {
+          "id": "yield-sustainability-analyst",
+          "name": "DeFi Yield Sustainability Analyst",
+          "description": "Analyze whether high yields are sustainable or temporary",
+          "category": "defi",
+          "tags": [
+            "defi",
+            "yield",
+            "sustainability",
+            "analysis",
+            "tokenomics"
           ]
         }
       ]
-    },
-    "defi": {
-      "count": 35,
-      "description": "DeFi and crypto analysis agents for yield, risk, security, and trading",
-      "subcategories": {
-        "yield": {
-          "agents": [
-            "defi-yield-farmer",
-            "staking-rewards-calculator",
-            "yield-sustainability-analyst",
-            "yield-dashboard-builder"
-          ]
-        },
-        "risk": {
-          "agents": [
-            "liquidation-risk-manager",
-            "defi-risk-scoring-engine",
-            "defi-insurance-advisor",
-            "impermanent-loss-calculator"
-          ]
-        },
-        "trading": {
-          "agents": [
-            "dex-aggregator-optimizer",
-            "gas-optimization-expert",
-            "mev-protection-advisor",
-            "airdrop-hunter"
-          ]
-        },
-        "security": {
-          "agents": [
-            "smart-contract-auditor",
-            "bridge-security-analyst",
-            "wallet-security-advisor"
-          ]
-        },
-        "analysis": {
-          "agents": [
-            "protocol-revenue-analyst",
-            "protocol-treasury-analyst",
-            "governance-proposal-analyst",
-            "narrative-trend-analyst"
-          ]
-        },
-        "education": {
-          "agents": [
-            "defi-onboarding-mentor",
-            "apy-vs-apr-educator",
-            "defi-protocol-comparator",
-            "stablecoin-comparator",
-            "layer2-comparison-guide"
-          ]
-        },
-        "other": {
-          "agents": [
-            "alpha-leak-detector",
-            "crypto-tax-strategist",
-            "liquidity-pool-analyzer",
-            "nft-liquidity-advisor",
-            "portfolio-rebalancing-advisor",
-            "pump-fun-sdk-expert",
-            "spa-tokenomics-analyst",
-            "token-unlock-tracker",
-            "usds-stablecoin-expert",
-            "vespa-optimizer",
-            "whale-watcher"
-          ]
-        }
-      }
     }
   },
   "apiVersion": "1.0",
   "categories": [
-    "trading",
+    "crypto",
     "defi",
-    "portfolio",
+    "education",
+    "governance",
+    "programming",
     "security",
-    "education"
+    "shopping",
+    "tools",
+    "trading"
   ],
-  "description": "Production-ready AI agent definitions API - 58 specialized agents for DeFi, portfolio management, trading, and Web3 workflows",
+  "description": "Production-ready AI agent definitions API - 44 specialized agents for DeFi, portfolio management, trading, and Web3 workflows",
   "documentation": "https://sperax.click/docs/API.md",
   "endpoints": {
     "allAgentsEnglish": "https://sperax.click/index.json",
@@ -369,12 +622,11 @@
     "schema": "https://sperax.click/schema/speraxAgentSchema_v1.json"
   },
   "features": [
-    "58 specialized AI agents",
+    "44 specialized AI agents",
     "18 language translations",
     "RESTful JSON API",
     "No rate limiting",
-    "GitHub Pages CDN",
-    "Open source (MIT)",
+    "Cloudflare Pages CDN",
     "Universal compatibility",
     "No vendor lock-in",
     "Machine-readable indexes",
@@ -389,33 +641,32 @@
   },
   "schemaVersion": 1,
   "stats": {
-    "totalAgents": 58,
+    "totalAgents": 44,
     "supportedLanguages": 18,
-    "categories": 5,
-    "speraxAgents": 23,
-    "defiAgents": 35
+    "categories": 9,
+    "speraxAgents": 10,
+    "defiAgents": 34
   },
   "supportedLanguages": [
     "en-US",
     "ar",
     "bg-BG",
-    "zh-CN",
     "zh-TW",
-    "de-DE",
-    "es-ES",
-    "fa-IR",
-    "fr-FR",
-    "it-IT",
+    "ru-RU",
     "ja-JP",
+    "zh-CN",
     "ko-KR",
+    "fr-FR",
+    "tr-TR",
+    "es-ES",
+    "pt-BR",
+    "de-DE",
+    "it-IT",
     "nl-NL",
     "pl-PL",
-    "pt-BR",
-    "ru-RU",
-    "tr-TR",
-    "vi-VN"
+    "vi-VN",
+    "fa-IR"
   ],
-  "updated": "2025-12-21",
   "usage": {
     "curl": "curl https://sperax.click/index.json",
     "python": "import requests; agents = requests.get('https://sperax.click/index.json').json()",

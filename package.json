@@ -17,6 +17,7 @@
   "scripts": {
     "awesome": "bun scripts/commands/build.ts && bun scripts/commands/update-awesome.ts",
     "build": "bun scripts/commands/build.ts",
+    "build:manifest": "bun scripts/commands/build-manifest.ts",
     "format": "bun scripts/commands/format.ts",
     "i18n:clean": "bun scripts/commands/validate-language.ts --delete",
     "i18n:fix": "bun scripts/commands/validate-language.ts --fix",

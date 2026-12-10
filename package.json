@@ -1,8 +1,21 @@
 {
   "name": "@nirholas/ai-agents-library",
   "version": "1.42.3",
-  "description": "General Agent Index and library of specialized AI agents for general use, DeFi, portfolio management, yield optimization, trading, and blockchain automation. Supports linting, automated translation, and CI auto-build for seamless plugin discovery via index.json. Github Pages compatible.",
-  "homepage": "https://github.com/nirholas/defi-agents",
+  "description": "Static JSON API of 44 AI agent definitions for DeFi, trading and Web3, in 18 languages, served from https://sperax.click.",
+  "homepage": "https://sperax.click/docs/",
+  "bugs": {
+    "url": "https://github.com/nirholas/defi-agents/issues"
+  },
+  "keywords": [
+    "defi",
+    "ai-agents",
+    "agent-definitions",
+    "json-api",
+    "system-prompts",
+    "web3",
+    "trading",
+    "yield"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/nirholas/defi-agents.git"

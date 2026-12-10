@@ -1,9 +1,25 @@
-# defi-agents
+# DeFi Agents API
 
-> DeFi agent definitions JSON API + MCP - Production-ready agents for Web3, crypto trading, portfolio management, and blockchain automation. MCP compatible.
+> DeFi Agents is a static JSON API of 44 ready-made AI agent definitions (system prompt, opening message, example questions) for DeFi, yield, risk, trading, security and portfolio work, in 18 languages. No account or API key. It is a data library, not an MCP server and not a live data feed.
 
-## Links
+Fetch a list of agents, then fetch one by identifier and use `config.systemRole` as the system prompt. The agents are prompts: they do not fetch prices, TVL or APYs and cannot move funds.
 
-- Repository: https://github.com/nirholas/defi-agents
-- Author: https://github.com/nirholas
-- Full documentation: https://raw.githubusercontent.com/nirholas/defi-agents/main/llms-full.txt
+## API
+
+- [All agents (English)](https://sperax.click/index.json): `{"schemaVersion":1,"agents":[...],"tags":[...]}`
+- [Agents in a language](https://sperax.click/index.zh-CN.json): `index.{locale}.json`, 18 locales
+- [One agent](https://sperax.click/defi-yield-farmer.json): `/{agent-id}.json`, or `/{agent-id}.{locale}.json`
+- [Manifest](https://sperax.click/agents-manifest.json): every agent grouped by family, with counts
+- [Agent JSON Schema](https://sperax.click/schema/speraxAgentSchema_v1.json)
+
+## Docs
+
+- [API reference](https://sperax.click/docs/API.md): endpoints, locales, response shapes
+- [Getting started](https://sperax.click/docs/getting-started.md): build the files with Bun
+- [Contributing an agent](https://sperax.click/docs/CONTRIBUTING.md): add `src/<agent-id>.json`
+- [Docs home](https://sperax.click/docs/)
+
+## Source
+
+- [GitHub repository](https://github.com/nirholas/defi-agents)
+- [Full text for LLMs](https://sperax.click/llms-full.txt)

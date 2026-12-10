@@ -1,18 +1,58 @@
-# defi-agents
+# DeFi Agents API
 
-> DeFi agent definitions JSON API + MCP - Production-ready agents for Web3, crypto trading, portfolio management, and blockchain automation. MCP compatible.
+> DeFi Agents is a static JSON API of 44 ready-made AI agent definitions (system prompt, opening message, example questions) for DeFi, yield, risk, trading, security and portfolio work, in 18 languages. No account or API key. It is a data library, not an MCP server and not a live data feed.
 
-## Overview
+## What it is
 
-defi-agents is an open-source project by nirholas. DeFi agent definitions JSON API + MCP - Production-ready agents for Web3, crypto trading, portfolio management, and blockchain automation. MCP compatible.
+Each agent is one JSON file in `src/` of https://github.com/nirholas/defi-agents. The build (`bun run build`) writes every agent and an index for 18 languages to `public/`, and `scripts/build-site.sh` assembles the Cloudflare Pages site served at https://sperax.click. Agents are system prompts: they carry no wallet, keys, tools or network calls, do not fetch prices, TVL or APYs, and cannot move funds. Treat any figure an agent states as unverified.
 
-## Repository
+## Endpoints
 
-- URL: https://github.com/nirholas/defi-agents
-- Language: TypeScript
-- License: MIT
-- Author: nirholas
+All are GET requests on https://sperax.click and return JSON.
 
-## Contributing
+- `/index.json`: `{"schemaVersion": 1, "agents": [...], "tags": [...]}`. Each item has `identifier`, `author`, `createdAt`, `homepage`, `knowledgeCount`, `pluginCount`, `schemaVersion`, `tokenUsage` and `meta` (`title`, `description`, `avatar`, `tags`, `category`).
+- `/index.{locale}.json`: the same index in one language.
+- `/{agent-id}.json`: one full agent: `config.systemRole` (the system prompt), `config.openingMessage`, `config.openingQuestions`, `examples`, `summary`, `meta`, `identifier`.
+- `/{agent-id}.{locale}.json`: one agent in one language.
+- `/agents-manifest.json`: every agent grouped by family (`sperax`: 10, `defi`: 34), with counts and the access patterns above.
+- `/schema/speraxAgentSchema_v1.json`: JSON Schema of an agent.
 
-Contributions are welcome. See CONTRIBUTING.md for guidelines.
+The API sends `Access-Control-Allow-Origin: https://sperax.io` only, so call it from a server, script or agent runtime, not from a browser page on another origin.
+
+## Languages
+
+18 locales: en-US, ar, bg-BG, zh-CN, zh-TW, de-DE, es-ES, fa-IR, fr-FR, it-IT, ja-JP, ko-KR, nl-NL, pl-PL, pt-BR, ru-RU, tr-TR, vi-VN. `index.json` and `{agent-id}.json` are English.
+
+## Agents
+
+44 agents in 9 categories: defi (14), crypto (6), tools (6), security (6), trading (5), governance (3), education (2), shopping (1), programming (1). 10 are for the Sperax ecosystem (identifiers starting `sperax-`, `spa-`, `usds-`, `vespa-`); 34 are general DeFi and crypto agents. The current list is always `/index.json`.
+
+## Example
+
+```bash
+curl -s https://sperax.click/index.json | jq -r '.agents[] | "\(.identifier)\t\(.meta.title)"'
+curl -s https://sperax.click/defi-yield-farmer.json | jq -r '.config.systemRole'
+```
+
+## Build and test
+
+Requires Bun. `bun install`, `bun run build` (writes ./public), `bun run test` (validates src/*.json against the schema, then unit tests), `bun run build:manifest` (regenerates agents-manifest.json). `bun run format` translates new agents with the OpenAI API and needs OPENAI_API_KEY.
+
+## Add an agent
+
+Create `src/<agent-id>.json` (file name equals `identifier`), run `bun run test`, open a pull request. See https://sperax.click/docs/CONTRIBUTING.md.
+
+## Notes
+
+- The `@nirholas/ai-agents-library` npm package is not kept in step with `src/`. Use the HTTP API.
+- Claude Code: `.claude-plugin/marketplace.json` exposes a `defi-agents` plugin whose skill explains how to fetch agents.
+
+## License
+
+Proprietary, all rights reserved (see https://github.com/nirholas/defi-agents/blob/main/LICENSE). Author: https://github.com/nirholas
+
+## Links
+
+- Repository: https://github.com/nirholas/defi-agents
+- Docs: https://sperax.click/docs/
+- Chat UI that uses the agents: https://chat.sperax.io

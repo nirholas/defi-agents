@@ -2,7 +2,7 @@
 
 ## Overview
 
-defi-agents: DeFi agent definitions JSON API + MCP - Production-ready agents for Web3, crypto trading, portfolio management, and blockchain automation. MCP compatible.
+defi-agents: Static JSON API of 44 AI agent definitions for DeFi, trading and Web3, in 18 languages, served from https://sperax.click.
 
 ## Reporting a Vulnerability
 

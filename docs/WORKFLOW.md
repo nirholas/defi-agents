@@ -179,7 +179,7 @@ touch src/my-defi-agent.json
       "content": "Yield farming is..."
     }
   ],
-  "homepage": "https://github.com/nirholas/AI-Agents-Library",
+  "homepage": "https://github.com/nirholas/defi-agents",
   "identifier": "my-defi-agent",
   "meta": {
     "title": "My DeFi Agent",
@@ -243,7 +243,7 @@ public/
   ├── index.zh-CN.json         # Chinese index
   ├── my-defi-agent.json       # Your agent (en-US)
   ├── my-defi-agent.zh-CN.json # Your agent (Chinese)
-  └── ... (58 agents × 18 languages = 1,044 files)
+  └── ... (44 agents × 18 languages = 792 agent files)
 ```
 
 ### Step 4: Test Locally (Optional)

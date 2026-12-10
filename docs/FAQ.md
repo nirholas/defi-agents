@@ -66,7 +66,7 @@ Test it 5-10 times with real scenarios. If you consistently get quality results 
 
 ### How do I submit an agent to AI Agents Library?
 
-1. Fork the repository: github.com/nirholas/AI-Agents-Library
+1. Fork the repository: github.com/nirholas/defi-agents
 2. Create your agent in `/src/your-agent-name.json`
 3. Test thoroughly
 4. Submit a Pull Request
@@ -96,18 +96,13 @@ Currently, the marketplace is free and open-source. Monetization features may be
 
 ## Sperax Portfolio Agents
 
-### What is the Sperax Portfolio master agent?
+### Is there a Sperax Portfolio master agent in this library?
 
-The **Sperax Portfolio** (🎯) is an all-in-one master agent that consolidates all 16 portfolio specialist agents into one comprehensive interface. It's recommended for most users as it provides access to 100% of portfolio features while maintaining conversation context.
+No. This library holds 44 agents (see `/index.json`). The closest is `sperax-portfolio-tracker`, a read-only portfolio tracking and analytics agent. The earlier "Sperax Portfolio" master agent and its 16 specialist agents are not in `src/`.
 
-**Current Status:**
+### Where can I chat with the agents?
 
-- ✅ Read-only portfolio tracking and analytics available now
-- 🚧 Automated trading, bots, and DeFi interactions coming soon (in SperaxOS roadmap)
-
-### What domain do the Sperax portfolio agents use?
-
-The Sperax portfolio agents (Dashboard, Trading Assistant, DCA Bot, etc.) run in production on SperaxOS at **[chat.sperax.io](https://chat.sperax.io)**. Browse them at [chat.sperax.io/community](https://chat.sperax.io/community).
+The SperaxOS chat app at **[chat.sperax.io](https://chat.sperax.io)** is the project's chat UI for these agents. Browse them at [chat.sperax.io/community](https://chat.sperax.io/community).
 
 The earlier test domain `sperax.fun` is retired. No agent in this library references it.
 
@@ -126,7 +121,7 @@ Both control randomness, but use different methods:
 - **Temperature**: Scales all probabilities (0 = deterministic, 2 = very random)
 - **Top_p**: Only considers top candidates until cumulative probability reaches threshold
 
-Don't adjust both—pick one.
+Don't adjust both. Pick one.
 
 ### When should I increase temperature?
 
@@ -196,7 +191,7 @@ Yes:
 1. Make instructions more explicit
 2. Use numbered lists for multi-step processes
 3. Add examples of desired behavior
-4. Simplify—may be too complex
+4. Simplify: it may be too complex
 
 ### My agent's responses are too long
 

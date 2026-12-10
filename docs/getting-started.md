@@ -1,29 +1,33 @@
 # Getting started with defi-agents
 
-General Agent Index and library of specialized AI agents for general use, DeFi, portfolio management, yield optimization, trading, and blockchain automation. Supports linting, automated translation, and CI auto-build for seamless plugin discovery via index.json. Github Pages compatible.
+DeFi Agents is a static JSON API of 44 AI agent definitions for DeFi, trading and Web3, in 18 languages, served from https://sperax.click.
 
-## Install
+## Use the API (no install)
 
 ```bash
-npm install @nirholas/ai-agents-library
+curl -s https://sperax.click/index.json | jq -r '.agents[] | "\(.identifier)\t\(.meta.title)"'
+curl -s https://sperax.click/defi-yield-farmer.json | jq -r '.config.systemRole'
 ```
 
-## Verify the install
+The agents are served as static JSON from sperax.click. Do not install agent data from npm: the `@nirholas/ai-agents-library` package is not kept in step with `src/`.
 
-Clone the repository and run its checks to confirm everything works on your machine:
+## Build the files yourself
+
+Requires [Bun](https://bun.sh).
 
 ```bash
 git clone https://github.com/nirholas/defi-agents.git
 cd defi-agents
+bun install
+bun run build
+bun run test
 ```
-
-Available commands:
 
 | Command | Runs |
 |---|---|
-| `npm run build` | `bun scripts/commands/build.ts` |
-| `npm run lint` | `eslint "scripts/**/*.ts" --fix` |
-| `npm run test` | `bun scripts/commands/test.ts` |
+| `bun run build` | `bun scripts/commands/build.ts`, writes every agent and index to `public/` |
+| `bun run test` | validates `src/*.json` against the schema, then the unit tests |
+| `bun run build:manifest` | regenerates `agents-manifest.json` from `src/` |
 
 ## Next steps
 

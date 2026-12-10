@@ -1,6 +1,6 @@
 # defi-agents examples
 
-General Agent Index and library of specialized AI agents for general use, DeFi, portfolio management, yield optimization, trading, and blockchain automation. Supports linting, automated translation, and CI auto-build for seamless plugin discovery via index.json. Github Pages compatible.
+Copy-paste requests and build commands for the DeFi Agents API at https://sperax.click.
 
 ## Example 1
 
@@ -33,7 +33,7 @@ https://sperax.click/index.{locale}.json
 git clone https://github.com/nirholas/defi-agents.git
 cd defi-agents
 bun install
-bun run format
+bun run test
 bun run build
 ```
 
@@ -61,18 +61,5 @@ GET https://sperax.click/{agent-id}.zh-CN.json
 # Language-specific index
 GET https://sperax.click/index.zh-CN.json
 ```
-
-## Example 7
-
-```bash
-node split-agents.cjs
-```
-
-## Example 8
-
-```bash
-node emoji-converter.cjs
-```
-
 
 Every snippet above is taken from the [repository documentation](https://github.com/nirholas/defi-agents#readme).

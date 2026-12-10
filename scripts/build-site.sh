@@ -10,7 +10,7 @@ rm -rf _site
 mkdir -p _site/docs
 cp -r public/. _site/
 cp -r docs/. _site/docs/
-rm -f _site/docs/split-agents.cjs
+rm -f _site/docs/split-agents.cjs _site/docs/KEYWORDS.md _site/docs/SEO_STRATEGY.md
 cp agents-manifest.json llms.txt llms-full.txt robots.txt humans.txt _site/
 cp -r schema _site/
 
@@ -28,8 +28,8 @@ SECURITY
   echo '<?xml version="1.0" encoding="UTF-8"?>'
   echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
   echo '  <url><loc>https://sperax.click/docs/</loc></url>'
-  for doc in docs/*.md; do
-    echo "  <url><loc>https://sperax.click/${doc}</loc></url>"
+  for doc in _site/docs/*.md; do
+    echo "  <url><loc>https://sperax.click/docs/$(basename "${doc}")</loc></url>"
   done
   echo '  <url><loc>https://sperax.click/index.json</loc></url>'
   echo '  <url><loc>https://sperax.click/agents-manifest.json</loc></url>'

@@ -34,7 +34,7 @@ Go to: <https://github.com/nirholas/defi-agents/settings>
 
 **Update "About" section:**
 
-- **Description**: `DeFi agent definitions JSON API - 58 production-ready agents for Web3, crypto trading, portfolio management, and blockchain automation`
+- **Description**: `DeFi agent definitions JSON API - 44 production-ready agents for Web3, crypto trading, portfolio management, and blockchain automation`
 - **Website**: `https://sperax.click`
 - **Topics** (20 recommended):
   ```
@@ -66,17 +66,17 @@ Go to: <https://github.com/nirholas/defi-agents/settings>
 
 - Go to: <https://github.com/nirholas/defi-agents/releases/new>
 - Tag: `v1.0.0`
-- Title: `DeFi Agents API v1.0.0 - 57 Production-Ready AI Agents`
+- Title: `DeFi Agents API v1.0.0 - 44 Production-Ready AI Agents`
 - Description:
 
   ````markdown
   # 🚀 DeFi Agents API v1.0.0
 
-  The most comprehensive AI agent definitions API for DeFi, Web3, and cryptocurrency applications.
+  An AI agent definitions API for DeFi, Web3, and cryptocurrency applications.
 
   ## 🎉 What's Included
 
-  - ✅ 57 specialized AI agents
+  - ✅ 44 specialized AI agents
   - ✅ 18 language translations
   - ✅ RESTful JSON API
   - ✅ Complete documentation
@@ -84,7 +84,7 @@ Go to: <https://github.com/nirholas/defi-agents/settings>
 
   ## 📦 Agent Categories
 
-  - **Sperax Ecosystem** (23 agents)
+  - **Sperax Ecosystem** (10 agents)
   - **DeFi & Crypto** (34 agents)
 
   ## 🔗 Quick Links
@@ -138,7 +138,7 @@ Go to: <https://github.com/nirholas/defi-agents/settings>
    - LLMs index Medium and Dev.to heavily
 
 5. **Hacker News**
-   - Post: "Show HN: Open-source DeFi Agent API with 58 agents in 18 languages"
+   - Post: "Show HN: Open-source DeFi Agent API with 44 agents in 18 languages"
    - Frontpage = massive LLM training signal
 
 #### 4. **Content Marketing**
@@ -292,7 +292,7 @@ Allow: /.ai-manifest.json
 3. **OpenAI Plugin/GPT Store**
    - Create custom GPT that uses your API
    - Name: "DeFi Agent Assistant"
-   - Description: "Access 57 specialized DeFi agents"
+   - Description: "Access 44 specialized DeFi agents"
 
 ### Claude (Anthropic)
 

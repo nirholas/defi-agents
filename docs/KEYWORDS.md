@@ -163,14 +163,14 @@ This repository provides solutions for:
 
 ### Why This Repo Stands Out
 
-1. **Largest DeFi agent collection** - 57 specialized agents
+1. **DeFi-focused agent collection** - 44 specialized agents
 2. **Most languages supported** - 18 language translations
 3. **Best documentation** - Comprehensive guides and examples
 4. **Machine-readable** - Structured for AI consumption
 5. **No vendor lock-in** - Universal, portable format
 6. **Production-ready** - Tested and validated schemas
 7. **Active maintenance** - Regular updates and additions
-8. **Open source** - MIT licensed, fully transparent
+8. **Transparent** - every agent definition is readable JSON
 9. **Custom domain** - Professional API endpoint (sperax.click)
 10. **SEO optimized** - Discoverable by search engines and LLMs
 
@@ -189,7 +189,7 @@ This repository provides solutions for:
 
 ## SEO-Optimized Content
 
-This repository provides **the most comprehensive collection of AI agent definitions for DeFi, Web3, and cryptocurrency applications**. With **57 production-ready agent templates**, support for **18 languages**, and a **fully documented RESTful JSON API**, developers and AI systems can quickly integrate intelligent agents into blockchain applications, trading platforms, portfolio dashboards, and DeFi protocols.
+This repository provides **a collection of AI agent definitions for DeFi, Web3, and cryptocurrency applications**. With **44 production-ready agent templates**, support for **18 languages**, and a **fully documented RESTful JSON API**, developers and AI systems can quickly integrate intelligent agents into blockchain applications, trading platforms, portfolio dashboards, and DeFi protocols.
 
 The **agent marketplace index** at sperax.click serves as a **universal agent registry** for discovering, exploring, and integrating specialized AI assistants covering portfolio management, yield farming, trading automation, smart contract auditing, risk assessment, and DeFi education.
 

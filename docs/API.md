@@ -2,7 +2,7 @@
 
 ## Overview
 
-The DeFi Agents API is a RESTful JSON API providing access to 58 production-ready AI agent definitions for DeFi, portfolio management, trading, and Web3 workflows. All agents are available in 18 languages.
+The DeFi Agents API is a RESTful JSON API providing access to 44 production-ready AI agent definitions for DeFi, portfolio management, trading, and Web3 workflows. All agents are available in 18 languages.
 
 **Base URL**: `https://sperax.click`
 
@@ -12,18 +12,18 @@ The DeFi Agents API is a RESTful JSON API providing access to 58 production-read
 
 ### 1. **Get All Agents (English)**
 
-Retrieve the complete index of all 58 agents in English.
+Retrieve the complete index of all 44 agents in English.
 
 ```
 GET /index.json
 ```
 
-**Response**: Array of agent objects with full definitions
+**Response**: an object `{ "schemaVersion": 1, "agents": [...], "tags": [...] }`. Each item in `agents` is an index summary (`identifier`, `author`, `createdAt`, `homepage`, `knowledgeCount`, `pluginCount`, `schemaVersion`, `tokenUsage`, `meta`); fetch `/{agent-id}.json` for the full definition.
 
 **Example**:
 
 ```bash
-curl https://sperax.click/index.json | jq '.[] | {id: .identifier, name: .meta.title}'
+curl https://sperax.click/index.json | jq '.agents[] | {id: .identifier, name: .meta.title}'
 ```
 
 ---
@@ -76,7 +76,7 @@ GET /{agent-id}.json
 **Example**:
 
 ```bash
-curl https://sperax.click/sperax-dashboard.json
+curl https://sperax.click/sperax-portfolio-tracker.json
 ```
 
 ---
@@ -90,7 +90,7 @@ GET /{agent-id}.{locale}.json
 **Example**:
 
 ```bash
-curl https://sperax.click/sperax-dashboard.fr-FR.json # French
+curl https://sperax.click/sperax-portfolio-tracker.fr-FR.json # French
 ```
 
 ---
@@ -179,14 +179,14 @@ curl https://sperax.click/index.de-DE.json
 
 ```bash
 curl https://sperax.click/index.json \
-  | jq '.[] | {name: .meta.title, category: .meta.category, tags: .meta.tags}'
+  | jq '.agents[] | {name: .meta.title, category: .meta.category, tags: .meta.tags}'
 ```
 
 ### Example 3: Filter agents by category
 
 ```bash
 curl https://sperax.click/index.json \
-  | jq '.[] | select(.meta.category == "trading")'
+  | jq '.agents[] | select(.meta.category == "trading")'
 ```
 
 ### Example 4: Get manifest data for indexing
@@ -207,7 +207,7 @@ import json
 
 # Get all agents
 response = requests.get('https://sperax.click/index.json')
-agents = response.json()
+agents = response.json()['agents']
 
 # Filter by category
 trading_agents = [a for a in agents if a['meta']['category'] == 'trading']
@@ -221,10 +221,10 @@ spanish_agents = requests.get('https://sperax.click/index.es-ES.json').json()
 
 ```javascript
 // Fetch all agents
-const agents = await fetch('https://sperax.click/index.json').then((r) => r.json());
+const { agents } = await fetch('https://sperax.click/index.json').then((r) => r.json());
 
 // Get specific agent
-const dashboard = await fetch('https://sperax.click/sperax-dashboard.json').then((r) => r.json());
+const tracker = await fetch('https://sperax.click/sperax-portfolio-tracker.json').then((r) => r.json());
 
 // Filter by tags
 const defiAgents = agents.filter((a) => a.meta.tags.includes('defi'));
@@ -237,17 +237,17 @@ const defiAgents = agents.filter((a) => a.meta.tags.includes('defi'));
 curl https://sperax.click/index.json
 
 # Get agent in Chinese
-curl https://sperax.click/sperax-dashboard.zh-CN.json
+curl https://sperax.click/sperax-portfolio-tracker.zh-CN.json
 
 # Count total agents
-curl https://sperax.click/index.json | jq 'length'
+curl https://sperax.click/index.json | jq '.agents | length'
 ```
 
 ---
 
 ## Rate Limiting
 
-No rate limiting. All endpoints are static JSON files served via GitHub Pages CDN.
+This repository applies no rate limit. All endpoints are static JSON files served by Cloudflare Pages.
 
 ---
 
@@ -263,20 +263,11 @@ Cache-Control: public, max-age=3600
 
 ## Agent Categories
 
-### 🪙 Sperax Ecosystem Agents (23 Agents)
+### 🪙 Sperax Ecosystem Agents (10 Agents)
 
-Portfolio management, trading, DeFi protocols, governance
+USDs, SPA and veSPA, bridging, governance, liquidity, yield and risk for the Sperax ecosystem.
 
-**Key Agents**:
-
-- `sperax-dashboard` - Portfolio overview
-- `sperax-assets-tracker` - Asset tracking
-- `sperax-analytics-expert` - Performance analytics
-- `sperax-trading-assistant` - Trade execution
-- `sperax-ai-trading-bot` - AI trading strategies
-- `sperax-wallet-manager` - Wallet management
-- `sperax-defi-center` - DeFi protocol aggregator
-- And 16 more...
+**Agents**: `usds-stablecoin-expert`, `spa-tokenomics-analyst`, `vespa-optimizer`, `sperax-governance-guide`, `sperax-liquidity-strategist`, `sperax-bridge-assistant`, `sperax-yield-aggregator`, `sperax-onboarding-guide`, `sperax-portfolio-tracker`, `sperax-risk-monitor`
 
 ### 💰 DeFi & Crypto Agents (34 Agents)
 
@@ -288,7 +279,7 @@ Risk analysis, yield farming, security, tokenomics
 - **Risk Management**: `liquidation-risk-manager`, `defi-risk-scoring-engine`, `defi-insurance-advisor`
 - **Trading**: `dex-aggregator-optimizer`, `gas-optimization-expert`, `mev-protection-advisor`
 - **Analysis**: `smart-contract-auditor`, `protocol-revenue-analyst`, `narrative-trend-analyst`
-- **And more...**
+- **And more**: the complete list is `/index.json` or `/agents-manifest.json`
 
 ---
 
@@ -739,7 +730,7 @@ The index is updated automatically when new agents are merged to main branch:
 
 ## Support
 
-- Issues: github.com/nirholas/AI-Agents-Library/issues
+- Issues: github.com/nirholas/defi-agents/issues
 - Discord: \[Join community]
 
 ---

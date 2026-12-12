@@ -62,7 +62,7 @@
     "fs-extra": "^11.3.0",
     "gpt-tokenizer": "^3.0.0",
     "lodash-es": "^4.17.21",
-    "openai": "^5.1.1",
+    "openai": "^7.71.0",
     "p-map": "^7.0.3",
     "prettier": "^3.4.2",
     "remark": "^15.0.1",

@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "@lobehub/lint": "^4.0.1",
-    "@octokit/rest": "^20.1.1",
+    "@octokit/rest": "^22.0.1",
     "@types/bun": "1.4.5",
     "@types/fs-extra": "^11.0.4",
     "@types/lodash-es": "^4.17.12",

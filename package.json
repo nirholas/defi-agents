@@ -70,7 +70,7 @@
     "remark-pangu": "^2.2.0",
     "semantic-release": "^26.0.2",
     "typescript": "^5.7.3",
-    "zod": "^3.24.1",
+    "zod": "^4.6.7",
     "zod-to-json-schema": "^3.24.1"
   },
   "publishConfig": {

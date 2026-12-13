@@ -11,58 +11,94 @@ permissions:
 jobs:
   issue-check-inactive:
     permissions:
-      issues: write # for actions-cool/issues-helper to update issues
-      pull-requests: write # for actions-cool/issues-helper to update PRs
+      issues: write # label inactive issues
     runs-on: ubuntu-latest
     steps:
       - name: check-inactive
-        uses: actions-cool/issues-helper@v3
+        uses: actions/github-script@v9
         with:
-          actions: 'check-inactive'
-          token: ${{ secrets.GH_TOKEN }}
-          inactive-label: 'Inactive'
-          inactive-day: 30
+          script: |
+            const label = 'Inactive';
+            const days = 30;
+            const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
+            const repo = context.repo;
+
+            try {
+              await github.rest.issues.getLabel({ ...repo, name: label });
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.issues.createLabel({
+                ...repo, name: label, color: 'cfd3d7', description: `No activity for ${days} days`,
+              });
+            }
+
+            const issues = await github.paginate(github.rest.issues.listForRepo, { ...repo, state: 'open', per_page: 100 });
+            for (const issue of issues) {
+              if (issue.pull_request) continue;
+              if (issue.labels.some((l) => (typeof l === 'string' ? l : l.name) === label)) continue;
+              if (Date.parse(issue.updated_at) > cutoff) continue;
+              await github.rest.issues.addLabels({ ...repo, issue_number: issue.number, labels: [label] });
+              core.info(`#${issue.number}: labeled ${label}`);
+            }
 
   issue-close-require:
     permissions:
-      issues: write # for actions-cool/issues-helper to update issues
-      pull-requests: write # for actions-cool/issues-helper to update PRs
+      issues: write # comment on and close labeled issues
     runs-on: ubuntu-latest
     steps:
-      - name: need reproduce
-        uses: actions-cool/issues-helper@v3
+      - name: close labeled issues with no response in 3 days
+        uses: actions/github-script@v9
         with:
-          actions: 'close-issues'
-          token: ${{ secrets.GH_TOKEN }}
-          labels: '✅ Fixed'
-          inactive-day: 3
-          body: |
-            👋 @{{ github.event.issue.user.login }}
-            <br/>
-            Since the issue was labeled with `✅ Fixed`, but no response in 3 days. This issue will be closed. If you have any questions, you can comment and reply.\
-            由于该 issue 被标记为已修复，同时 3 天未收到回应。现关闭 issue，若有任何问题，可评论回复。
-      - name: need reproduce
-        uses: actions-cool/issues-helper@v3
-        with:
-          actions: 'close-issues'
-          token: ${{ secrets.GH_TOKEN }}
-          labels: '🤔 Low Quality'
-          inactive-day: 3
-          body: |
-            👋 @{{ github.event.issue.user.login }}
-            <br/>
-            Since the issue was labeled with `🤔 Low Quality`, but no response in 3 days. This issue will be closed. If you have any questions, you can comment and reply.\
-            由于该 issue 被标记为低质量提示词，却 3 天未收到回应。现关闭 issue，可以改进后重新开启 issue，若有任何问题，可评论回复。
-      - name: need reproduce
-        uses: actions-cool/issues-helper@v3
-        with:
-          actions: 'close-issues'
-          token: ${{ secrets.GH_TOKEN }}
-          labels: "🙅🏻‍♀️ WON'T DO"
-          inactive-day: 3
-          body: |
-            👋 @{{ github.event.issue.user.login }}
-            <br/>
-            Since the issue was labeled with `🙅🏻‍♀️ WON'T DO`, and no response in 3 days. This issue will be closed. If you have any questions, you can comment and reply.\
-            由于该 issue 被标记为暂不处理，同时 3 天未收到回应。现关闭 issue，若有任何问题，可评论回复。
+          script: |
+            const days = 3;
+            const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
+            const repo = context.repo;
+            const rules = [
+              {
+                label: '✅ Fixed',
+                reason: 'completed',
+                body: (author) => [
+                  `👋 @${author}`,
+                  '<br/>',
+                  'Since the issue was labeled with `✅ Fixed`, but no response in 3 days. This issue will be closed. If you have any questions, you can comment and reply.\\',
+                  '由于该 issue 被标记为已修复，同时 3 天未收到回应。现关闭 issue，若有任何问题，可评论回复。',
+                ],
+              },
+              {
+                label: '🤔 Low Quality',
+                reason: 'not_planned',
+                body: (author) => [
+                  `👋 @${author}`,
+                  '<br/>',
+                  'Since the issue was labeled with `🤔 Low Quality`, but no response in 3 days. This issue will be closed. If you have any questions, you can comment and reply.\\',
+                  '由于该 issue 被标记为低质量提示词，却 3 天未收到回应。现关闭 issue，可以改进后重新开启 issue，若有任何问题，可评论回复。',
+                ],
+              },
+              {
+                label: "🙅🏻‍♀️ WON'T DO",
+                reason: 'not_planned',
+                body: (author) => [
+                  `👋 @${author}`,
+                  '<br/>',
+                  "Since the issue was labeled with `🙅🏻‍♀️ WON'T DO`, and no response in 3 days. This issue will be closed. If you have any questions, you can comment and reply.\\",
+                  '由于该 issue 被标记为暂不处理，同时 3 天未收到回应。现关闭 issue，若有任何问题，可评论回复。',
+                ],
+              },
+            ];
 
+            for (const rule of rules) {
+              const issues = await github.paginate(github.rest.issues.listForRepo, {
+                ...repo, state: 'open', labels: rule.label, per_page: 100,
+              });
+              for (const issue of issues) {
+                if (issue.pull_request) continue;
+                if (Date.parse(issue.updated_at) > cutoff) continue;
+                await github.rest.issues.createComment({
+                  ...repo, issue_number: issue.number, body: rule.body(issue.user.login).join('\n'),
+                });
+                await github.rest.issues.update({
+                  ...repo, issue_number: issue.number, state: 'closed', state_reason: rule.reason,
+                });
+                core.info(`#${issue.number}: closed (${rule.label})`);
+              }
+            }

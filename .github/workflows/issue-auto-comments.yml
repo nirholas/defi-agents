@@ -16,59 +16,79 @@ permissions:
 jobs:
   run:
     permissions:
-      issues: write # for actions-cool/issues-helper to update issues
-      pull-requests: write # for actions-cool/issues-helper to update PRs
+      issues: write # comment on issues, remove the Inactive label
+      pull-requests: write # comment on and react to pull requests
     runs-on: ubuntu-latest
     steps:
-      - name: Auto Comment on Issues Opened
-        uses: wow-actions/auto-comment@v1
+      - name: Comment on issue and pull request events
+        uses: actions/github-script@v9
         with:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN}}
-          issuesOpened: |
-            👀 @{{ author }}
+          script: |
+            const { eventName, payload } = context;
+            const action = payload.action;
+            const repo = context.repo;
+            const comment = (issue_number, lines) =>
+              github.rest.issues.createComment({ ...repo, issue_number, body: lines.join('\n') });
 
-            Thank you for raising an issue. We will investigate into the matter and get back to you as soon as possible.
-            Please make sure you have given us as much context as possible.\
-            非常感谢您提交 issue。我们会尽快调查此事，并尽快回复您。 请确保您已经提供了尽可能多的背景信息。
-      - name: Auto Comment on Issues Closed
-        uses: wow-actions/auto-comment@v1
-        with:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN}}
-          issuesClosed: |
-            ✅ @{{ author }}
+            if (eventName === 'issues') {
+              const issue = payload.issue;
+              const author = issue.user.login;
 
-            This issue is closed, If you have any questions, you can comment and reply.\
-            此问题已经关闭。如果您有任何问题，可以留言并回复。
-      - name: Auto Comment on Pull Request Opened
-        uses: wow-actions/auto-comment@v1
-        with:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN}}
-          pullRequestOpened: |
-            👍 @{{ author }}
+              if (action === 'opened') {
+                await comment(issue.number, [
+                  `👀 @${author}`,
+                  '',
+                  'Thank you for raising an issue. We will investigate into the matter and get back to you as soon as possible.',
+                  'Please make sure you have given us as much context as possible.\\',
+                  '非常感谢您提交 issue。我们会尽快调查此事，并尽快回复您。 请确保您已经提供了尽可能多的背景信息。',
+                ]);
+              }
 
-            Thank you for raising your pull request and contributing to our Community
-            Please make sure you have followed our contributing guidelines. We will review it as soon as possible.
-            If you encounter any problems, please feel free to connect with us.\
-            非常感谢您提出拉取请求并为我们的社区做出贡献，请确保您已经遵循了我们的贡献指南，我们会尽快审查它。
-            如果您遇到任何问题，请随时与我们联系。
-      - name: Auto Comment on Pull Request Merged
-        uses: actions-cool/pr-welcome@main
-        if: github.event.pull_request.merged == true
-        with:
-          token: ${{ secrets.GH_TOKEN }}
-          comment: |
-            ❤️ Great PR @${{ github.event.pull_request.user.login }} ❤️
+              if (action === 'closed') {
+                await comment(issue.number, [
+                  `✅ @${author}`,
+                  '',
+                  'This issue is closed, If you have any questions, you can comment and reply.\\',
+                  '此问题已经关闭。如果您有任何问题，可以留言并回复。',
+                ]);
+              }
 
-            The growth of project is inseparable from user feedback and contribution, thanks for your contribution!\
-            项目的成长离不开用户反馈和贡献，感谢您的贡献!
-          emoji: 'hooray'
-          pr-emoji: '+1, heart'
-      - name: Remove inactive
-        if: github.event.issue.state == 'open' && github.actor == github.event.issue.user.login
-        uses: actions-cool/issues-helper@v3
-        with:
-          actions: 'remove-labels'
-          token: ${{ secrets.GH_TOKEN }}
-          issue-number: ${{ github.event.issue.number }}
-          labels: 'Inactive'
+              // The author is active again: drop the Inactive label set by issue-close-require.yml.
+              const inactive = issue.labels.some((l) => l.name === 'Inactive');
+              if (issue.state === 'open' && context.actor === author && inactive) {
+                await github.rest.issues.removeLabel({ ...repo, issue_number: issue.number, name: 'Inactive' });
+              }
+              return;
+            }
 
+            if (eventName === 'pull_request_target') {
+              const pr = payload.pull_request;
+              // Bot PRs (Dependabot and others) get a read-only token here; nothing to welcome.
+              if (pr.user.type === 'Bot') return;
+              const author = pr.user.login;
+
+              if (action === 'opened') {
+                await comment(pr.number, [
+                  `👍 @${author}`,
+                  '',
+                  'Thank you for raising your pull request and contributing to our Community',
+                  'Please make sure you have followed our contributing guidelines. We will review it as soon as possible.',
+                  'If you encounter any problems, please feel free to connect with us.\\',
+                  '非常感谢您提出拉取请求并为我们的社区做出贡献，请确保您已经遵循了我们的贡献指南，我们会尽快审查它。',
+                  '如果您遇到任何问题，请随时与我们联系。',
+                ]);
+              }
+
+              if (action === 'closed' && pr.merged) {
+                const { data: thanks } = await comment(pr.number, [
+                  `❤️ Great PR @${author} ❤️`,
+                  '',
+                  'The growth of project is inseparable from user feedback and contribution, thanks for your contribution!\\',
+                  '项目的成长离不开用户反馈和贡献，感谢您的贡献!',
+                ]);
+                await github.rest.reactions.createForIssueComment({ ...repo, comment_id: thanks.id, content: 'hooray' });
+                for (const content of ['+1', 'heart']) {
+                  await github.rest.reactions.createForIssue({ ...repo, issue_number: pr.number, content });
+                }
+              }
+            }

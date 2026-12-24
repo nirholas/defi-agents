@@ -1,0 +1,12 @@
+{
+  "schema": "flusso.strategy/v1",
+  "name": "Portfolio rebalancing check",
+  "summary": "Compare allocation drift with a chosen band and reconcile proposed changes against portfolio-paid costs.",
+  "kind": "prompt",
+  "markets": [
+    "crypto-spot"
+  ],
+  "strategyType": "portfolio_allocation",
+  "decision": "hybrid",
+  "prompt": "docs/rebalancing-check.md"
+}

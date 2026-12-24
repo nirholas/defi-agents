@@ -211,6 +211,11 @@ Try these scenarios:
 4. **Edge Case**: Unusual or complex situation
 5. **Adversarial**: Attempt to break agent behavior
 
+For a concrete test of the Portfolio Rebalancing Advisor, try the
+[rebalancing prompt](./rebalancing-check.md). Keep the holdings fixed and
+change only whether the band includes equality. Then add a cost paid from
+the portfolio and check that the proposed purchases still balance.
+
 ### Iterative Refinement
 
 ```
